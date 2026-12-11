@@ -34,8 +34,8 @@ Suggests:
     irlba,
     rsvd,
     rsparse
-RoxygenNote: 7.3.3
 Roxygen: list(markdown = TRUE)
 BugReports: https://github.com/koheiw/LSX/issues
 URL: https://koheiw.github.io/LSX/
 Language: en-US
+Config/roxygen2/version: 8.1.0

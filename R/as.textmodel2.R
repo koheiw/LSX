@@ -14,12 +14,18 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
                                                   terms = NULL,
                                                   nested_weight = TRUE,
                                                   spatial = FALSE,
+                                                  prob_mode = c("mean", "max"),
                                                   verbose = FALSE,
                                                   ...) {
 
   #args <- list(terms = terms, seeds = seeds)
   spatial <- check_logical(spatial)
+  prob_mode <- match.arg(prob_mode)
+
   if (spatial) {
+
+    if (prob_mode == "max")
+      stop("prob_mode must be 'mean' when spatial = TRUE")
 
     if (x$version == as.numeric_version("0.1.0")) {
       values <- x$vector
@@ -53,7 +59,12 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
         prob <- wordvector::probability(x, names(seed), mode = "values")
       }
     })
-    beta <- rowSums(prob[names(theta),,drop = FALSE] %*% seed) * theta
+
+    if (prob_mode == "max") {
+      beta <- rowMaxs(prob[names(theta),,drop = FALSE] %*% diag(seed), absolute = TRUE) * theta
+    } else {
+      beta <- rowSums(prob[names(theta),,drop = FALSE] %*% seed) * theta
+    }
 
     result <- build_lss(
       beta = beta,
