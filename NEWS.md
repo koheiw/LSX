@@ -1,3 +1,7 @@
+## Changes in v1.5.x
+
+* Experimentally add `boolean` to `predict()` and `weighted` to `as.textmodel_lss()`.
+
 ## Changes in v1.5.2
 
 * Add `nested_weight` to `textmodel_lss()` and `as.textmodel_lss()` to perform dictionary-like analysis.

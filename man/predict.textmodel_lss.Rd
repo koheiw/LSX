@@ -11,6 +11,7 @@
   density = FALSE,
   rescale = TRUE,
   min_n = 0L,
+  boolean = FALSE,
   ...
 )
 }

@@ -4,7 +4,7 @@
 \alias{weight_seeds}
 \title{Internal function to generate equally-weighted seed set}
 \usage{
-weight_seeds(seeds, type, nested_weight = TRUE)
+weight_seeds(seeds, type, nested_weight = TRUE, weighted = TRUE)
 }
 \description{
 Internal function to generate equally-weighted seed set

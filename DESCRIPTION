@@ -19,7 +19,7 @@ Imports:
     digest,
     Matrix,
     RSpectra,
-    proxyC,
+    proxyC (>= 0.6.0),
     stats,
     ggplot2,
     ggrepel,
