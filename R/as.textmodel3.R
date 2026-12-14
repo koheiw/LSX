@@ -9,17 +9,20 @@
 #' the highest probability for one of the seed words if `"max"`.
 #'
 #' @method as.textmodel_lss textmodel_doc2vec
-as.textmodel_lss.textmodel_doc2vec <- function(x, seeds, prob_mode = c("mean", "max"),
+as.textmodel_lss.textmodel_doc2vec <- function(x, seeds,
+                                               prob_mode = c("mean", "max"),
+                                               weighted = TRUE,
                                                ...) {
 
   prob_mode <- match.arg(prob_mode)
+  weighted <- check_logical(weighted)
 
   if (!requireNamespace("wordvector"))
     stop("wordvector package must be installed")
   if (x$version < as.numeric_version("0.6.0"))
     stop("wordvector package must be v0.6.0 or later")
 
-  s <- expand_seeds(seeds, names(x$frequency), nested_weight = FALSE)
+  s <- expand_seeds(seeds, names(x$frequency), nested_weight = FALSE, weighted = weighted)
   seed <- unlist(unname(s))
   prob <- wordvector::probability(x, names(seed), layer = "document", mode = "numeric")
 

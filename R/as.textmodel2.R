@@ -15,12 +15,14 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
                                                   nested_weight = TRUE,
                                                   spatial = FALSE,
                                                   prob_mode = c("mean", "max"),
+                                                  weighted = TRUE,
                                                   verbose = FALSE,
                                                   ...) {
 
   #args <- list(terms = terms, seeds = seeds)
   spatial <- check_logical(spatial)
   prob_mode <- match.arg(prob_mode)
+  weighted <- check_logical(weighted)
 
   if (spatial) {
 
@@ -48,7 +50,7 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
     if (x$version < as.numeric_version("0.2.0"))
       stop("wordvector package must be v0.2.0 or later")
 
-    s <- expand_seeds(seeds, names(x$frequency), nested_weight, prob_mode == "mean", verbose)
+    s <- expand_seeds(seeds, names(x$frequency), nested_weight = nested_weight, weighted = weighted)
     seed <- unlist(unname(s))
     theta <- get_theta(terms, names(x$frequency))
 
