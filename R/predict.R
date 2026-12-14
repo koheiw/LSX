@@ -21,7 +21,7 @@
 #'   `min_n`. This setting does not affect empty documents.
 #' @import methods
 #' @importFrom Matrix Matrix rowSums t
-#' @importFrom quanteda is.dfm dfm_select check_integer check_double
+#' @importFrom quanteda is.dfm dfm_select dfm_match dfm_weight check_integer check_double
 #' @export
 predict.textmodel_lss <- function(object, newdata = NULL, se_fit = FALSE,
                                   density = FALSE, rescale = TRUE,
