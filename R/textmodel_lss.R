@@ -103,7 +103,7 @@ textmodel_lss.dfm <- function(x, seeds, terms = NULL, k = 300, slice = NULL,
 
     k <- check_integer(k, min_len = 1, max_len = 1, min = 2, max = nrow(x))
     engine <- match.arg(engine)
-    s <- expand_seeds(seeds, featnames(x), nested_weight, verbose)
+    s <- expand_seeds(seeds, featnames(x), nested_weight, weighted = TRUE)
     seed <- unlist(unname(s))
     theta <- get_theta(terms, featnames(x))
     feat <- union(names(theta), names(seed))
@@ -186,7 +186,7 @@ textmodel_lss.fcm <- function(x, seeds, terms = NULL, k = 50,
         k <- args$w
     }
 
-    seeds <- expand_seeds(seeds, featnames(x), nested_weight, verbose)
+    seeds <- expand_seeds(seeds, featnames(x), nested_weight, weighted = TRUE)
     seed <- unlist(unname(seeds))
     term <- expand_terms(terms, featnames(x))
     feat <- union(term, names(seed))
@@ -259,7 +259,7 @@ expand_terms <- function(terms, features) {
     return(result)
 }
 
-expand_seeds <- function(seeds, features, nested_weight = TRUE, weighted = TRUE, verbose = FALSE) {
+expand_seeds <- function(seeds, features, nested_weight = TRUE, weighted = TRUE) {
 
     seeds <- get_seeds(seeds)
     result <- weight_seeds(seeds, features, nested_weight, weighted)
