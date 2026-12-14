@@ -259,15 +259,15 @@ expand_terms <- function(terms, features) {
     return(result)
 }
 
-expand_seeds <- function(seeds, features, nested_weight = TRUE, verbose = FALSE) {
+expand_seeds <- function(seeds, features, nested_weight = TRUE, weighted = TRUE, verbose = FALSE) {
 
     seeds <- get_seeds(seeds)
-    seeds_weighted <- weight_seeds(seeds, features, nested_weight)
+    result <- weight_seeds(seeds, features, nested_weight, weighted)
 
-    if (all(lengths(seeds_weighted) == 0))
+    if (all(lengths(result) == 0))
         stop("Seed words are not found in x", call. = FALSE)
 
-    return(seeds_weighted)
+    return(result)
 }
 
 get_simil <- function(embed, seed, term, slice, method = "cosine") {
@@ -424,30 +424,36 @@ coefficients.textmodel_lss <- function(object, ...) {
 #' Internal function to generate equally-weighted seed set
 #'
 #' @keywords internal
-weight_seeds <- function(seeds, type, nested_weight = TRUE) {
+weight_seeds <- function(seeds, type, nested_weight = TRUE, weighted = TRUE) {
     seeds_fix <- lapply(names(seeds), function(x) {
         s <- unlist(quanteda::pattern2fixed(x, type, "glob", FALSE))
         if (is.null(s))
             return(character())
         return(s)
     })
-    if (nested_weight) {
-      weight <- 1 / xtabs(~ seeds > 0)
-    } else {
-      weight <- 1 / xtabs(lengths(seeds_fix) ~ seeds > 0)
+    if (weighted) {
+      if (nested_weight) {
+        weight <- 1 / xtabs(~ seeds > 0)
+      } else {
+        weight <- 1 / xtabs(lengths(seeds_fix) ~ seeds > 0)
+      }
     }
     mapply(function(x, y) {
-              if (!length(y))
-                  return(numeric())
-              if (nested_weight) {
-                v <- unname(x * weight[as.character(x > 0)]) / length(y)
-              } else {
-                v <- unname(x * weight[as.character(x > 0)])
-              }
-              v <- rep(v, length(y))
-              names(v) <- y
-              return(v)
-           }, seeds, seeds_fix, SIMPLIFY = FALSE)
+      if (!length(y))
+          return(numeric())
+      if (weighted) {
+        if (nested_weight) {
+          v <- unname(x * weight[as.character(x > 0)]) / length(y)
+        } else {
+          v <- unname(x * weight[as.character(x > 0)])
+        }
+      } else {
+        v <- unname(x) # for prob_mode = "max"
+      }
+      v <- rep(v, length(y))
+      names(v) <- y
+      return(v)
+   }, seeds, seeds_fix, SIMPLIFY = FALSE)
 }
 
 
