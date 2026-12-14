@@ -25,7 +25,7 @@
 #' @export
 predict.textmodel_lss <- function(object, newdata = NULL, se_fit = FALSE,
                                   density = FALSE, rescale = TRUE,
-                                  min_n = 0L, ...){
+                                  min_n = 0L, boolean = FALSE, ...){
 
 
     (function(se.fit, recaling, ...) unused_dots(...))(...) # trap deprecated args
@@ -39,9 +39,7 @@ predict.textmodel_lss <- function(object, newdata = NULL, se_fit = FALSE,
         rescale <- args$rescaling
     }
     min_n <- check_integer(min_n, min = 0)
-
-    beta <- Matrix(object$beta, nrow = 1, sparse = TRUE,
-                   dimnames = list(NULL, names(object$beta)))
+    boolean <- check_logical(boolean)
 
     if (is.null(newdata)) {
         if (is.null(object$data))
@@ -57,10 +55,18 @@ predict.textmodel_lss <- function(object, newdata = NULL, se_fit = FALSE,
     if (density)
         den <- unname(rowSums(dfm_select(data, object$terms)) / rowSums(data))
 
-    data <- dfm_match(data, colnames(beta))
+    data <- dfm_match(data, names(object$beta))
+    beta <- Matrix::Diagonal(x = object$beta)
+
     len <- unname(rowSums(data))
     n <- ifelse(len == 0, 0, pmax(len, min_n))
-    fit <- ifelse(len == 0, NA, rowSums(data %*% t(beta)) / n)
+    if (boolean) {
+      data <- dfm_weight(data, "boolean")
+      fit <- proxyC::rowMaxs(data %*% beta)
+    } else {
+      fit <- Matrix::rowSums(data %*% beta) / n
+    }
+    fit <- ifelse(len == 0, NA, fit)
     names(fit) <- rownames(data)
 
     if (rescale) {
