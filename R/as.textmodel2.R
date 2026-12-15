@@ -60,10 +60,11 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
       }
     })
 
+    prob <- prob[names(theta),,drop = FALSE]
     if (prob_mode == "max") {
-      beta <- rowMaxs(prob[names(theta),,drop = FALSE] %*% diag(seed), absolute = TRUE) * theta
+      beta <- rowMaxs(prob %*% diag(seed), absolute = TRUE) * theta
     } else {
-      beta <- rowSums(prob[names(theta),,drop = FALSE] %*% seed) * theta
+      beta <- rowSums(prob %*% seed) * theta
     }
 
     result <- build_lss(
