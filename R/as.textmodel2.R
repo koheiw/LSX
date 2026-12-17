@@ -59,6 +59,7 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
         prob <- wordvector::probability(x, names(seed), mode = "values")
       }
     })
+
     prob <- prob[names(theta),,drop = FALSE]
     if (prob_mode == "max") {
       beta <- rowMaxs(prob %*% diag(seed, length(seed)), absolute = TRUE) * theta
