@@ -11,7 +11,6 @@
   nested_weight = TRUE,
   spatial = FALSE,
   prob_mode = c("mean", "max"),
-  verbose = FALSE,
   ...
 )
 }
