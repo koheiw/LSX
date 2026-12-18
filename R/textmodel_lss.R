@@ -259,10 +259,10 @@ expand_terms <- function(terms, features) {
     return(result)
 }
 
-expand_seeds <- function(seeds, features, nested_weight = TRUE) {
+expand_seeds <- function(seeds, features, nested_weight = TRUE, prob_mode = "mean") {
 
     seeds <- get_seeds(seeds)
-    result <- weight_seeds(seeds, features, nested_weight)
+    result <- weight_seeds(seeds, features, nested_weight, prob_mode)
 
     if (all(lengths(result) == 0))
         stop("Seed words are not found in x", call. = FALSE)
@@ -424,7 +424,7 @@ coefficients.textmodel_lss <- function(object, ...) {
 #' Internal function to generate equally-weighted seed set
 #'
 #' @keywords internal
-weight_seeds <- function(seeds, type, nested_weight = TRUE) {
+weight_seeds <- function(seeds, type, nested_weight = TRUE, prob_mode = "mean") {
     seeds_fix <- lapply(names(seeds), function(x) {
         s <- unlist(quanteda::pattern2fixed(x, type, "glob", FALSE))
         if (is.null(s))
@@ -439,10 +439,14 @@ weight_seeds <- function(seeds, type, nested_weight = TRUE) {
     mapply(function(x, y) {
               if (!length(y))
                   return(numeric())
-              if (nested_weight) {
-                v <- unname(x * weight[as.character(x > 0)]) / length(y)
+              if (prob_mode == "mean") {
+                if (nested_weight) {
+                  v <- unname(x * weight[as.character(x > 0)]) / length(y)
+                } else {
+                  v <- unname(x * weight[as.character(x > 0)])
+                }
               } else {
-                v <- unname(x * weight[as.character(x > 0)])
+                  v <- unname(x)
               }
               v <- rep(v, length(y))
               names(v) <- y

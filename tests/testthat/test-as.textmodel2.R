@@ -56,17 +56,15 @@ test_that("as.textmodel_lss works with textmodel_wordvector", {
 
   # prob_mode
   seed <- c("good" = 1, "great" = 1)
-  lss4 <- as.textmodel_lss(wov2, seed, prob_mode = "mean")
   lss5 <- as.textmodel_lss(wov2, seed, prob_mode = "max")
   expect_equal(
-    lss4$beta[names(seed)],
-    c("good" = 0.5, "great" = 0.5),
-    tolerance = 0.01
+    lss4$seeds_weighted,
+    c("good" = 0.5, "great" = 0.5)
   )
+  lss4 <- as.textmodel_lss(wov2, seed, prob_mode = "mean")
   expect_equal(
-    lss5$beta[names(seed)],
-    c("good" = 0.25, "great" = 0.25),
-    tolerance = 0.01
+    lss5$seeds_weighted,
+    c("good" = 1.0, "great" = 1.0)
   )
   expect_error(
     as.textmodel_lss(wov2, seed, prob_mode = "xxx"),
