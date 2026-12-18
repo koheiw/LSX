@@ -3,11 +3,20 @@
 #' @export
 #' @param spatial \[experimental\] if `FALSE`, return a probabilistic model.
 #'   See the details.
+#' @param prob_mode \[experimental\]
 #' @details
 #'   If `spatial = TRUE`, it return a spatial model; otherwise a probabilistic model.
 #'   While the polarity scores of words are their cosine similarity to seed words in
 #'   spatial models, they are predicted probability that the seed words to occur in
 #'   their contexts.
+#'
+#'   If `x` is a [wordvector::textmodel_word2vec] or [wordvector::textmodel_doc2vec]
+#'   object, it computes polarity of documents based on the probabilities of the seed
+#'   words to occur in the same context. When `prob_mode` is "mean", it averages the
+#'   probabilities across all the seed words while it takes the highest probability
+#'   for one of the seed words when it is "max". Further, the weights for the
+#'   seed words are the inverse of their number when it is "mean"` while they are
+#'   all 1.0 when it is `max` because polarity is determined by a single seed word.
 #'
 #' @method as.textmodel_lss textmodel_word2vec
 as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
@@ -15,7 +24,6 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
                                                   nested_weight = TRUE,
                                                   spatial = FALSE,
                                                   prob_mode = c("mean", "max"),
-                                                  verbose = FALSE,
                                                   ...) {
 
   #args <- list(terms = terms, seeds = seeds)
@@ -48,7 +56,7 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
     if (x$version < as.numeric_version("0.2.0"))
       stop("wordvector package must be v0.2.0 or later")
 
-    s <- expand_seeds(seeds, names(x$frequency), nested_weight)
+    s <- expand_seeds(seeds, names(x$frequency), nested_weight, prob_mode)
     seed <- unlist(unname(s))
     theta <- get_theta(terms, names(x$frequency))
 
