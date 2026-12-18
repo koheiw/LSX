@@ -93,9 +93,11 @@ spatial models, they are predicted probability that the seed words to occur in
 their contexts.
 
 If \code{x} is a \link[wordvector:textmodel_word2vec]{wordvector::textmodel_word2vec} or \link[wordvector:textmodel_doc2vec]{wordvector::textmodel_doc2vec}
-object, it computes polarity of documents based on the probabilities of the seed
+object, it computes the polarity of documents based on the probabilities of the seed
 words to occur in the same context. When \code{prob_mode} is "mean", it averages the
 probabilities across all the seed words while it takes the highest probability
-for one of the seed words when it is "max". Further, the weights for the
-seed words are the inverse of their number when it is "mean"\verb{while they are all 1.0 when it is}max` because polarity is determined by a single seed word.
+for one of the seed words when it is "max". Further, seed words are weighted
+by the inverse of their total number when it is "mean" but they are not
+weighted when it is "max" because the polarity of a word or document can be
+determined by a single seed word.
 }
