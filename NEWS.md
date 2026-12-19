@@ -1,3 +1,7 @@
+## Changes in v1.5.x
+
+* Add `as.textmodel_lss()` for `wordvector::textmodel_word2vec` and `wordvector::textmodel_doc2vec` objects.
+
 ## Changes in v1.5.2
 
 * Add `nested_weight` to `textmodel_lss()` and `as.textmodel_lss()` to perform dictionary-like analysis.
