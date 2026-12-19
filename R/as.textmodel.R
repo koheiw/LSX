@@ -37,7 +37,7 @@ as.textmodel_lss.matrix <- function(x, seeds,
   if (any(is.na(x)))
     stop("x must not have NA")
 
-  s <- expand_seeds(seeds, colnames(x), nested_weight, verbose)
+  s <- expand_seeds(seeds, colnames(x), nested_weight)
   seed <- unlist(unname(s))
   theta <- get_theta(terms, colnames(x))
 
