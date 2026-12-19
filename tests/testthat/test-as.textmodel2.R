@@ -68,6 +68,6 @@ test_that("as.textmodel_lss works with textmodel_wordvector", {
   )
   expect_error(
     as.textmodel_lss(wov2, seed, prob_mode = "xxx"),
-    "'arg' should be one of “mean”, “max”"
+    "'arg' should be one of \"mean\", \"max\""
   )
 })
