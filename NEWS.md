@@ -1,4 +1,4 @@
-## Changes in v1.5.x
+## Changes in v1.5.3
 
 * Upgrade `as.textmodel_lss()` for `wordvector::textmodel_word2vec` and `wordvector::textmodel_doc2vec` objects.
 
