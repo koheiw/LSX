@@ -103,7 +103,7 @@ textmodel_lss.dfm <- function(x, seeds, terms = NULL, k = 300, slice = NULL,
 
     k <- check_integer(k, min_len = 1, max_len = 1, min = 2, max = nrow(x))
     engine <- match.arg(engine)
-    s <- expand_seeds(seeds, featnames(x), nested_weight, verbose)
+    s <- expand_seeds(seeds, featnames(x), nested_weight)
     seed <- unlist(unname(s))
     theta <- get_theta(terms, featnames(x))
     feat <- union(names(theta), names(seed))
@@ -186,7 +186,7 @@ textmodel_lss.fcm <- function(x, seeds, terms = NULL, k = 50,
         k <- args$w
     }
 
-    seeds <- expand_seeds(seeds, featnames(x), nested_weight, verbose)
+    seeds <- expand_seeds(seeds, featnames(x), nested_weight)
     seed <- unlist(unname(seeds))
     term <- expand_terms(terms, featnames(x))
     feat <- union(term, names(seed))
@@ -259,15 +259,15 @@ expand_terms <- function(terms, features) {
     return(result)
 }
 
-expand_seeds <- function(seeds, features, nested_weight = TRUE, verbose = FALSE) {
+expand_seeds <- function(seeds, features, nested_weight = TRUE, prob_mode = "mean") {
 
     seeds <- get_seeds(seeds)
-    seeds_weighted <- weight_seeds(seeds, features, nested_weight)
+    result <- weight_seeds(seeds, features, nested_weight, prob_mode)
 
-    if (all(lengths(seeds_weighted) == 0))
+    if (all(lengths(result) == 0))
         stop("Seed words are not found in x", call. = FALSE)
 
-    return(seeds_weighted)
+    return(result)
 }
 
 get_simil <- function(embed, seed, term, slice, method = "cosine") {
@@ -424,7 +424,7 @@ coefficients.textmodel_lss <- function(object, ...) {
 #' Internal function to generate equally-weighted seed set
 #'
 #' @keywords internal
-weight_seeds <- function(seeds, type, nested_weight = TRUE) {
+weight_seeds <- function(seeds, type, nested_weight = TRUE, prob_mode = "mean") {
     seeds_fix <- lapply(names(seeds), function(x) {
         s <- unlist(quanteda::pattern2fixed(x, type, "glob", FALSE))
         if (is.null(s))
@@ -439,10 +439,14 @@ weight_seeds <- function(seeds, type, nested_weight = TRUE) {
     mapply(function(x, y) {
               if (!length(y))
                   return(numeric())
-              if (nested_weight) {
-                v <- unname(x * weight[as.character(x > 0)]) / length(y)
+              if (prob_mode == "mean") {
+                if (nested_weight) {
+                  v <- unname(x * weight[as.character(x > 0)]) / length(y)
+                } else {
+                  v <- unname(x * weight[as.character(x > 0)])
+                }
               } else {
-                v <- unname(x * weight[as.character(x > 0)])
+                  v <- unname(x)
               }
               v <- rep(v, length(y))
               names(v) <- y

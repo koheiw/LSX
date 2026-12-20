@@ -10,7 +10,7 @@
   terms = NULL,
   nested_weight = TRUE,
   spatial = FALSE,
-  verbose = FALSE,
+  prob_mode = c("mean", "max"),
   ...
 )
 }

@@ -1,13 +1,5 @@
-#' @noRd
+#' @rdname as.textmodel_lss
 #' @export
-#' @keywords internal
-#' @param prob_mode select how to compute polarity for documents. See details.
-#' @details
-#' If `x` is a [wordvector::textmodel_doc2vec] object, it computes
-#' polarity scores of documents based on their probabilities for seed words.
-#' If `prob_mode = "mean"`, it averages the probabilities, but it keeps used only
-#' the highest probability for one of the seed words if `"max"`.
-#'
 #' @method as.textmodel_lss textmodel_doc2vec
 as.textmodel_lss.textmodel_doc2vec <- function(x, seeds, prob_mode = c("mean", "max"),
                                                ...) {
