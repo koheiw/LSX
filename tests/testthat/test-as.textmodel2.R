@@ -70,4 +70,8 @@ test_that("as.textmodel_lss works with textmodel_wordvector", {
     as.textmodel_lss(wov2, seed, prob_mode = "xxx"),
     "'arg' should be one of \"mean\", \"max\""
   )
+  expect_error(
+    as.textmodel_lss(wov2, seed, prob_mode = "max", spatial = TRUE),
+    "prob_mode must be \"mean\" when spatial = TRUE"
+  )
 })

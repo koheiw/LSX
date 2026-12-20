@@ -33,7 +33,7 @@ as.textmodel_lss.textmodel_word2vec <- function(x, seeds,
   if (spatial) {
 
     if (prob_mode == "max")
-      stop("prob_mode must be 'mean' when spatial = TRUE")
+      stop("prob_mode must be \"mean\" when spatial = TRUE")
 
     if (x$version == as.numeric_version("0.1.0")) {
       values <- x$vector
